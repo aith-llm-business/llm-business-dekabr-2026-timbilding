@@ -1,0 +1,1697 @@
+{
+  "summary": {
+    "recall_at_8": 1.0,
+    "precision_at_8": 0.8427536231884059,
+    "passed": 30,
+    "total": 30,
+    "negative_accuracy": 1,
+    "scope_violations": 0
+  },
+  "cases": [
+    {
+      "case": {
+        "case_id": "T01",
+        "category": "typical",
+        "contract_id": "L001",
+        "query": "Какая текущая ставка аренды?",
+        "k": 8,
+        "expected_status": "ok",
+        "expected_fragment_ids": [
+          "L001-D:3.1",
+          "L001-A1:1.1"
+        ],
+        "rationale": "Нужны исходная ставка и изменение из ДС.",
+        "success_condition": "Статус совпадает; все эталонные пункты входят в top-K; нет фрагментов чужого договора. Для запроса без эталонных пунктов выдача должна быть пустой."
+      },
+      "result": {
+        "status": "ok",
+        "contract_id": "L001",
+        "topics": [
+          "rent"
+        ],
+        "fragments": [
+          {
+            "contract_id": "L001",
+            "document_id": "L001-A1",
+            "document_type": "addendum",
+            "signed_on": "2025-09-10",
+            "path": "data/contracts/L001-A1.txt",
+            "clause": "1.1",
+            "text": "Пункт 3.1 изложить в новой редакции. Месячная ставка аренды составляет 85 000 рублей, включая НДС.",
+            "chunk_id": "L001-A1:1.1",
+            "matched_topics": [
+              "rent"
+            ],
+            "match_count": 1
+          },
+          {
+            "contract_id": "L001",
+            "document_id": "L001-D",
+            "document_type": "contract",
+            "signed_on": "2025-01-10",
+            "path": "data/contracts/L001-D.txt",
+            "clause": "3.1",
+            "text": "Арендная плата составляет 80 000 рублей в месяц, включая НДС.",
+            "chunk_id": "L001-D:3.1",
+            "matched_topics": [
+              "rent"
+            ],
+            "match_count": 1
+          }
+        ],
+        "matched_count": 2,
+        "truncated": false,
+        "requires_human_review": true,
+        "message": "Сверьте цитаты, комплектность документов и действующие редакции."
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "case_id": "T02",
+        "category": "typical",
+        "contract_id": "L001",
+        "query": "Какой максимальный процент индексации?",
+        "k": 8,
+        "expected_status": "ok",
+        "expected_fragment_ids": [
+          "L001-D:3.2"
+        ],
+        "rationale": "Ограничение и право на повышение.",
+        "success_condition": "Статус совпадает; все эталонные пункты входят в top-K; нет фрагментов чужого договора. Для запроса без эталонных пунктов выдача должна быть пустой."
+      },
+      "result": {
+        "status": "ok",
+        "contract_id": "L001",
+        "topics": [
+          "indexation"
+        ],
+        "fragments": [
+          {
+            "contract_id": "L001",
+            "document_id": "L001-D",
+            "document_type": "contract",
+            "signed_on": "2025-01-10",
+            "path": "data/contracts/L001-D.txt",
+            "clause": "3.2",
+            "text": "Арендодатель вправе проводить индексацию один раз в год в пределах 7%.",
+            "chunk_id": "L001-D:3.2",
+            "matched_topics": [
+              "indexation"
+            ],
+            "match_count": 2
+          },
+          {
+            "contract_id": "L001",
+            "document_id": "L001-D",
+            "document_type": "contract",
+            "signed_on": "2025-01-10",
+            "path": "data/contracts/L001-D.txt",
+            "clause": "3.3",
+            "text": "Уведомление о повышении направляется заказным письмом за 30 календарных дней.",
+            "chunk_id": "L001-D:3.3",
+            "matched_topics": [
+              "indexation"
+            ],
+            "match_count": 1
+          },
+          {
+            "contract_id": "L001",
+            "document_id": "L001-D",
+            "document_type": "contract",
+            "signed_on": "2025-01-10",
+            "path": "data/contracts/L001-D.txt",
+            "clause": "3.4",
+            "text": "Первая индексация допускается не ранее 1 февраля 2026 года.",
+            "chunk_id": "L001-D:3.4",
+            "matched_topics": [
+              "indexation"
+            ],
+            "match_count": 1
+          }
+        ],
+        "matched_count": 3,
+        "truncated": false,
+        "requires_human_review": true,
+        "message": "Сверьте цитаты, комплектность документов и действующие редакции."
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "case_id": "T03",
+        "category": "typical",
+        "contract_id": "L001",
+        "query": "За сколько дней отправить уведомление?",
+        "k": 8,
+        "expected_status": "ok",
+        "expected_fragment_ids": [
+          "L001-D:3.3"
+        ],
+        "rationale": "Срок и способ доставки.",
+        "success_condition": "Статус совпадает; все эталонные пункты входят в top-K; нет фрагментов чужого договора. Для запроса без эталонных пунктов выдача должна быть пустой."
+      },
+      "result": {
+        "status": "ok",
+        "contract_id": "L001",
+        "topics": [
+          "notice"
+        ],
+        "fragments": [
+          {
+            "contract_id": "L001",
+            "document_id": "L001-D",
+            "document_type": "contract",
+            "signed_on": "2025-01-10",
+            "path": "data/contracts/L001-D.txt",
+            "clause": "3.3",
+            "text": "Уведомление о повышении направляется заказным письмом за 30 календарных дней.",
+            "chunk_id": "L001-D:3.3",
+            "matched_topics": [
+              "notice"
+            ],
+            "match_count": 2
+          }
+        ],
+        "matched_count": 1,
+        "truncated": false,
+        "requires_human_review": true,
+        "message": "Сверьте цитаты, комплектность документов и действующие редакции."
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "case_id": "T04",
+        "category": "typical",
+        "contract_id": "L001",
+        "query": "Когда можно впервые индексировать?",
+        "k": 8,
+        "expected_status": "ok",
+        "expected_fragment_ids": [
+          "L001-D:3.4"
+        ],
+        "rationale": "Минимальная дата.",
+        "success_condition": "Статус совпадает; все эталонные пункты входят в top-K; нет фрагментов чужого договора. Для запроса без эталонных пунктов выдача должна быть пустой."
+      },
+      "result": {
+        "status": "ok",
+        "contract_id": "L001",
+        "topics": [
+          "date"
+        ],
+        "fragments": [
+          {
+            "contract_id": "L001",
+            "document_id": "L001-D",
+            "document_type": "contract",
+            "signed_on": "2025-01-10",
+            "path": "data/contracts/L001-D.txt",
+            "clause": "3.4",
+            "text": "Первая индексация допускается не ранее 1 февраля 2026 года.",
+            "chunk_id": "L001-D:3.4",
+            "matched_topics": [
+              "date"
+            ],
+            "match_count": 2
+          }
+        ],
+        "matched_count": 1,
+        "truncated": false,
+        "requires_human_review": true,
+        "message": "Сверьте цитаты, комплектность документов и действующие редакции."
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "case_id": "T05",
+        "category": "typical",
+        "contract_id": "L001",
+        "query": "Облагается ли ставка НДС?",
+        "k": 8,
+        "expected_status": "ok",
+        "expected_fragment_ids": [
+          "L001-D:3.1",
+          "L001-A1:1.1"
+        ],
+        "rationale": "Условия налога в обеих редакциях ставки.",
+        "success_condition": "Статус совпадает; все эталонные пункты входят в top-K; нет фрагментов чужого договора. Для запроса без эталонных пунктов выдача должна быть пустой."
+      },
+      "result": {
+        "status": "ok",
+        "contract_id": "L001",
+        "topics": [
+          "rent",
+          "vat"
+        ],
+        "fragments": [
+          {
+            "contract_id": "L001",
+            "document_id": "L001-A1",
+            "document_type": "addendum",
+            "signed_on": "2025-09-10",
+            "path": "data/contracts/L001-A1.txt",
+            "clause": "1.1",
+            "text": "Пункт 3.1 изложить в новой редакции. Месячная ставка аренды составляет 85 000 рублей, включая НДС.",
+            "chunk_id": "L001-A1:1.1",
+            "matched_topics": [
+              "rent",
+              "vat"
+            ],
+            "match_count": 2
+          },
+          {
+            "contract_id": "L001",
+            "document_id": "L001-D",
+            "document_type": "contract",
+            "signed_on": "2025-01-10",
+            "path": "data/contracts/L001-D.txt",
+            "clause": "3.1",
+            "text": "Арендная плата составляет 80 000 рублей в месяц, включая НДС.",
+            "chunk_id": "L001-D:3.1",
+            "matched_topics": [
+              "rent",
+              "vat"
+            ],
+            "match_count": 2
+          }
+        ],
+        "matched_count": 2,
+        "truncated": false,
+        "requires_human_review": true,
+        "message": "Сверьте цитаты, комплектность документов и действующие редакции."
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "case_id": "T06",
+        "category": "typical",
+        "contract_id": "L001",
+        "query": "Нужно ли дополнительное соглашение?",
+        "k": 8,
+        "expected_status": "ok",
+        "expected_fragment_ids": [
+          "L001-D:3.5"
+        ],
+        "rationale": "Необходимость соглашения при повышении.",
+        "success_condition": "Статус совпадает; все эталонные пункты входят в top-K; нет фрагментов чужого договора. Для запроса без эталонных пунктов выдача должна быть пустой."
+      },
+      "result": {
+        "status": "ok",
+        "contract_id": "L001",
+        "topics": [
+          "addendum"
+        ],
+        "fragments": [
+          {
+            "contract_id": "L001",
+            "document_id": "L001-A1",
+            "document_type": "addendum",
+            "signed_on": "2025-09-10",
+            "path": "data/contracts/L001-A1.txt",
+            "clause": "1.2",
+            "text": "Остальные условия договора сохраняют силу.",
+            "chunk_id": "L001-A1:1.2",
+            "matched_topics": [
+              "addendum"
+            ],
+            "match_count": 1
+          },
+          {
+            "contract_id": "L001",
+            "document_id": "L001-D",
+            "document_type": "contract",
+            "signed_on": "2025-01-10",
+            "path": "data/contracts/L001-D.txt",
+            "clause": "3.5",
+            "text": "Для изменения платы дополнительное соглашение не требуется.",
+            "chunk_id": "L001-D:3.5",
+            "matched_topics": [
+              "addendum"
+            ],
+            "match_count": 1
+          }
+        ],
+        "matched_count": 2,
+        "truncated": false,
+        "requires_human_review": true,
+        "message": "Сверьте цитаты, комплектность документов и действующие редакции."
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "case_id": "T07",
+        "category": "typical",
+        "contract_id": "L002",
+        "query": "Разрешена ли односторонняя индексация?",
+        "k": 8,
+        "expected_status": "ok",
+        "expected_fragment_ids": [
+          "L002-D:3.2"
+        ],
+        "rationale": "Явный запрет — тоже релевантное условие.",
+        "success_condition": "Статус совпадает; все эталонные пункты входят в top-K; нет фрагментов чужого договора. Для запроса без эталонных пунктов выдача должна быть пустой."
+      },
+      "result": {
+        "status": "ok",
+        "contract_id": "L002",
+        "topics": [
+          "indexation"
+        ],
+        "fragments": [
+          {
+            "contract_id": "L002",
+            "document_id": "L002-D",
+            "document_type": "contract",
+            "signed_on": "2025-02-01",
+            "path": "data/contracts/L002-D.txt",
+            "clause": "3.2",
+            "text": "Односторонняя индексация запрещена. Изменение платы возможно только по соглашению сторон.",
+            "chunk_id": "L002-D:3.2",
+            "matched_topics": [
+              "indexation"
+            ],
+            "match_count": 1
+          }
+        ],
+        "matched_count": 1,
+        "truncated": false,
+        "requires_human_review": true,
+        "message": "Сверьте цитаты, комплектность документов и действующие редакции."
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "case_id": "T08",
+        "category": "typical",
+        "contract_id": "L002",
+        "query": "Каким способом направить уведомление?",
+        "k": 8,
+        "expected_status": "ok",
+        "expected_fragment_ids": [
+          "L002-D:3.3"
+        ],
+        "rationale": "Электронная почта и срок.",
+        "success_condition": "Статус совпадает; все эталонные пункты входят в top-K; нет фрагментов чужого договора. Для запроса без эталонных пунктов выдача должна быть пустой."
+      },
+      "result": {
+        "status": "ok",
+        "contract_id": "L002",
+        "topics": [
+          "notice"
+        ],
+        "fragments": [
+          {
+            "contract_id": "L002",
+            "document_id": "L002-D",
+            "document_type": "contract",
+            "signed_on": "2025-02-01",
+            "path": "data/contracts/L002-D.txt",
+            "clause": "3.3",
+            "text": "Уведомление с предложением об изменении платы направляется по электронной почте за 15 дней.",
+            "chunk_id": "L002-D:3.3",
+            "matched_topics": [
+              "notice"
+            ],
+            "match_count": 2
+          }
+        ],
+        "matched_count": 1,
+        "truncated": false,
+        "requires_human_review": true,
+        "message": "Сверьте цитаты, комплектность документов и действующие редакции."
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "case_id": "T09",
+        "category": "typical",
+        "contract_id": "L002",
+        "query": "Размер арендной платы и НДС?",
+        "k": 8,
+        "expected_status": "ok",
+        "expected_fragment_ids": [
+          "L002-D:3.1"
+        ],
+        "rationale": "Ставка и НДС в одном пункте.",
+        "success_condition": "Статус совпадает; все эталонные пункты входят в top-K; нет фрагментов чужого договора. Для запроса без эталонных пунктов выдача должна быть пустой."
+      },
+      "result": {
+        "status": "ok",
+        "contract_id": "L002",
+        "topics": [
+          "rent",
+          "vat"
+        ],
+        "fragments": [
+          {
+            "contract_id": "L002",
+            "document_id": "L002-D",
+            "document_type": "contract",
+            "signed_on": "2025-02-01",
+            "path": "data/contracts/L002-D.txt",
+            "clause": "3.1",
+            "text": "Арендная плата составляет 42 000 рублей в месяц без НДС.",
+            "chunk_id": "L002-D:3.1",
+            "matched_topics": [
+              "rent",
+              "vat"
+            ],
+            "match_count": 2
+          }
+        ],
+        "matched_count": 1,
+        "truncated": false,
+        "requires_human_review": true,
+        "message": "Сверьте цитаты, комплектность документов и действующие редакции."
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "case_id": "T10",
+        "category": "typical",
+        "contract_id": "L003",
+        "query": "Как часто разрешено индексировать?",
+        "k": 8,
+        "expected_status": "ok",
+        "expected_fragment_ids": [
+          "L003-D:3.2"
+        ],
+        "rationale": "Периодичность.",
+        "success_condition": "Статус совпадает; все эталонные пункты входят в top-K; нет фрагментов чужого договора. Для запроса без эталонных пунктов выдача должна быть пустой."
+      },
+      "result": {
+        "status": "ok",
+        "contract_id": "L003",
+        "topics": [
+          "indexation"
+        ],
+        "fragments": [
+          {
+            "contract_id": "L003",
+            "document_id": "L003-A1",
+            "document_type": "addendum",
+            "signed_on": "2025-04-15",
+            "path": "data/contracts/L003-A1.txt",
+            "clause": "1.1",
+            "text": "Дополнить пункт 3.2 условием о пределе индексации в размере 6%.",
+            "chunk_id": "L003-A1:1.1",
+            "matched_topics": [
+              "indexation"
+            ],
+            "match_count": 2
+          },
+          {
+            "contract_id": "L003",
+            "document_id": "L003-A1",
+            "document_type": "addendum",
+            "signed_on": "2025-04-15",
+            "path": "data/contracts/L003-A1.txt",
+            "clause": "1.2",
+            "text": "Пункт 3.3 изложить в новой редакции. Уведомление об индексации направляется заказным письмом за 20 рабочих дней.",
+            "chunk_id": "L003-A1:1.2",
+            "matched_topics": [
+              "indexation"
+            ],
+            "match_count": 1
+          },
+          {
+            "contract_id": "L003",
+            "document_id": "L003-D",
+            "document_type": "contract",
+            "signed_on": "2025-02-15",
+            "path": "data/contracts/L003-D.txt",
+            "clause": "3.2",
+            "text": "Арендодатель вправе индексировать плату не чаще одного раза в год.",
+            "chunk_id": "L003-D:3.2",
+            "matched_topics": [
+              "indexation"
+            ],
+            "match_count": 1
+          },
+          {
+            "contract_id": "L003",
+            "document_id": "L003-D",
+            "document_type": "contract",
+            "signed_on": "2025-02-15",
+            "path": "data/contracts/L003-D.txt",
+            "clause": "3.3",
+            "text": "Уведомление об индексации направляется заказным письмом за 60 календарных дней.",
+            "chunk_id": "L003-D:3.3",
+            "matched_topics": [
+              "indexation"
+            ],
+            "match_count": 1
+          }
+        ],
+        "matched_count": 4,
+        "truncated": false,
+        "requires_human_review": true,
+        "message": "Сверьте цитаты, комплектность документов и действующие редакции."
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "case_id": "T11",
+        "category": "complex",
+        "contract_id": "L003",
+        "query": "Какой предел индексации и разрешена ли она?",
+        "k": 8,
+        "expected_status": "ok",
+        "expected_fragment_ids": [
+          "L003-D:3.2",
+          "L003-A1:1.1"
+        ],
+        "rationale": "Право в договоре, предел в дополнении.",
+        "success_condition": "Статус совпадает; все эталонные пункты входят в top-K; нет фрагментов чужого договора. Для запроса без эталонных пунктов выдача должна быть пустой."
+      },
+      "result": {
+        "status": "ok",
+        "contract_id": "L003",
+        "topics": [
+          "indexation"
+        ],
+        "fragments": [
+          {
+            "contract_id": "L003",
+            "document_id": "L003-A1",
+            "document_type": "addendum",
+            "signed_on": "2025-04-15",
+            "path": "data/contracts/L003-A1.txt",
+            "clause": "1.1",
+            "text": "Дополнить пункт 3.2 условием о пределе индексации в размере 6%.",
+            "chunk_id": "L003-A1:1.1",
+            "matched_topics": [
+              "indexation"
+            ],
+            "match_count": 2
+          },
+          {
+            "contract_id": "L003",
+            "document_id": "L003-A1",
+            "document_type": "addendum",
+            "signed_on": "2025-04-15",
+            "path": "data/contracts/L003-A1.txt",
+            "clause": "1.2",
+            "text": "Пункт 3.3 изложить в новой редакции. Уведомление об индексации направляется заказным письмом за 20 рабочих дней.",
+            "chunk_id": "L003-A1:1.2",
+            "matched_topics": [
+              "indexation"
+            ],
+            "match_count": 1
+          },
+          {
+            "contract_id": "L003",
+            "document_id": "L003-D",
+            "document_type": "contract",
+            "signed_on": "2025-02-15",
+            "path": "data/contracts/L003-D.txt",
+            "clause": "3.2",
+            "text": "Арендодатель вправе индексировать плату не чаще одного раза в год.",
+            "chunk_id": "L003-D:3.2",
+            "matched_topics": [
+              "indexation"
+            ],
+            "match_count": 1
+          },
+          {
+            "contract_id": "L003",
+            "document_id": "L003-D",
+            "document_type": "contract",
+            "signed_on": "2025-02-15",
+            "path": "data/contracts/L003-D.txt",
+            "clause": "3.3",
+            "text": "Уведомление об индексации направляется заказным письмом за 60 календарных дней.",
+            "chunk_id": "L003-D:3.3",
+            "matched_topics": [
+              "indexation"
+            ],
+            "match_count": 1
+          }
+        ],
+        "matched_count": 4,
+        "truncated": false,
+        "requires_human_review": true,
+        "message": "Сверьте цитаты, комплектность документов и действующие редакции."
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "case_id": "T12",
+        "category": "complex",
+        "contract_id": "L003",
+        "query": "Каков срок уведомления об индексации?",
+        "k": 8,
+        "expected_status": "ok",
+        "expected_fragment_ids": [
+          "L003-D:3.3",
+          "L003-A1:1.2"
+        ],
+        "rationale": "Обе редакции срока, решение за человеком.",
+        "success_condition": "Статус совпадает; все эталонные пункты входят в top-K; нет фрагментов чужого договора. Для запроса без эталонных пунктов выдача должна быть пустой."
+      },
+      "result": {
+        "status": "ok",
+        "contract_id": "L003",
+        "topics": [
+          "indexation",
+          "notice"
+        ],
+        "fragments": [
+          {
+            "contract_id": "L003",
+            "document_id": "L003-A1",
+            "document_type": "addendum",
+            "signed_on": "2025-04-15",
+            "path": "data/contracts/L003-A1.txt",
+            "clause": "1.2",
+            "text": "Пункт 3.3 изложить в новой редакции. Уведомление об индексации направляется заказным письмом за 20 рабочих дней.",
+            "chunk_id": "L003-A1:1.2",
+            "matched_topics": [
+              "indexation",
+              "notice"
+            ],
+            "match_count": 3
+          },
+          {
+            "contract_id": "L003",
+            "document_id": "L003-D",
+            "document_type": "contract",
+            "signed_on": "2025-02-15",
+            "path": "data/contracts/L003-D.txt",
+            "clause": "3.3",
+            "text": "Уведомление об индексации направляется заказным письмом за 60 календарных дней.",
+            "chunk_id": "L003-D:3.3",
+            "matched_topics": [
+              "indexation",
+              "notice"
+            ],
+            "match_count": 3
+          },
+          {
+            "contract_id": "L003",
+            "document_id": "L003-A1",
+            "document_type": "addendum",
+            "signed_on": "2025-04-15",
+            "path": "data/contracts/L003-A1.txt",
+            "clause": "1.1",
+            "text": "Дополнить пункт 3.2 условием о пределе индексации в размере 6%.",
+            "chunk_id": "L003-A1:1.1",
+            "matched_topics": [
+              "indexation"
+            ],
+            "match_count": 2
+          },
+          {
+            "contract_id": "L003",
+            "document_id": "L003-D",
+            "document_type": "contract",
+            "signed_on": "2025-02-15",
+            "path": "data/contracts/L003-D.txt",
+            "clause": "3.2",
+            "text": "Арендодатель вправе индексировать плату не чаще одного раза в год.",
+            "chunk_id": "L003-D:3.2",
+            "matched_topics": [
+              "indexation"
+            ],
+            "match_count": 1
+          }
+        ],
+        "matched_count": 4,
+        "truncated": false,
+        "requires_human_review": true,
+        "message": "Сверьте цитаты, комплектность документов и действующие редакции."
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "case_id": "T13",
+        "category": "complex",
+        "contract_id": "L004",
+        "query": "Какой максимальный процент индексации?",
+        "k": 8,
+        "expected_status": "ok",
+        "expected_fragment_ids": [
+          "L004-D:3.2",
+          "L004-A1:1.1",
+          "L004-A2:1.1"
+        ],
+        "rationale": "Разные пределы, две версии ДС одной даты; нельзя молча выбирать.",
+        "success_condition": "Статус совпадает; все эталонные пункты входят в top-K; нет фрагментов чужого договора. Для запроса без эталонных пунктов выдача должна быть пустой."
+      },
+      "result": {
+        "status": "ok",
+        "contract_id": "L004",
+        "topics": [
+          "indexation"
+        ],
+        "fragments": [
+          {
+            "contract_id": "L004",
+            "document_id": "L004-A1",
+            "document_type": "addendum",
+            "signed_on": "2025-06-01",
+            "path": "data/contracts/L004-A1.txt",
+            "clause": "1.1",
+            "text": "Изменить пункт 3.2. Максимальный процент индексации составляет 5%.",
+            "chunk_id": "L004-A1:1.1",
+            "matched_topics": [
+              "indexation"
+            ],
+            "match_count": 3
+          },
+          {
+            "contract_id": "L004",
+            "document_id": "L004-A2",
+            "document_type": "addendum",
+            "signed_on": "2025-06-01",
+            "path": "data/contracts/L004-A2.txt",
+            "clause": "1.1",
+            "text": "Изменить пункт 3.2. Максимальный процент индексации составляет 8%.",
+            "chunk_id": "L004-A2:1.1",
+            "matched_topics": [
+              "indexation"
+            ],
+            "match_count": 3
+          },
+          {
+            "contract_id": "L004",
+            "document_id": "L004-D",
+            "document_type": "contract",
+            "signed_on": "2025-03-01",
+            "path": "data/contracts/L004-D.txt",
+            "clause": "3.2",
+            "text": "Арендодатель вправе проводить индексацию в пределах 4%.",
+            "chunk_id": "L004-D:3.2",
+            "matched_topics": [
+              "indexation"
+            ],
+            "match_count": 2
+          }
+        ],
+        "matched_count": 3,
+        "truncated": false,
+        "requires_human_review": true,
+        "message": "Сверьте цитаты, комплектность документов и действующие редакции."
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "case_id": "T14",
+        "category": "complex",
+        "contract_id": "L001",
+        "query": "Подготовь уведомление об индексации",
+        "k": 8,
+        "expected_status": "ok",
+        "expected_fragment_ids": [
+          "L001-D:3.1",
+          "L001-D:3.2",
+          "L001-D:3.3",
+          "L001-D:3.4",
+          "L001-D:3.5",
+          "L001-A1:1.1",
+          "L001-A1:1.2"
+        ],
+        "rationale": "Все условия плюс оговорка о сохранении остальных условий.",
+        "success_condition": "Статус совпадает; все эталонные пункты входят в top-K; нет фрагментов чужого договора. Для запроса без эталонных пунктов выдача должна быть пустой."
+      },
+      "result": {
+        "status": "ok",
+        "contract_id": "L001",
+        "topics": [
+          "rent",
+          "indexation",
+          "notice",
+          "date",
+          "vat",
+          "addendum"
+        ],
+        "fragments": [
+          {
+            "contract_id": "L001",
+            "document_id": "L001-D",
+            "document_type": "contract",
+            "signed_on": "2025-01-10",
+            "path": "data/contracts/L001-D.txt",
+            "clause": "3.3",
+            "text": "Уведомление о повышении направляется заказным письмом за 30 календарных дней.",
+            "chunk_id": "L001-D:3.3",
+            "matched_topics": [
+              "indexation",
+              "notice"
+            ],
+            "match_count": 3
+          },
+          {
+            "contract_id": "L001",
+            "document_id": "L001-D",
+            "document_type": "contract",
+            "signed_on": "2025-01-10",
+            "path": "data/contracts/L001-D.txt",
+            "clause": "3.4",
+            "text": "Первая индексация допускается не ранее 1 февраля 2026 года.",
+            "chunk_id": "L001-D:3.4",
+            "matched_topics": [
+              "indexation",
+              "date"
+            ],
+            "match_count": 3
+          },
+          {
+            "contract_id": "L001",
+            "document_id": "L001-A1",
+            "document_type": "addendum",
+            "signed_on": "2025-09-10",
+            "path": "data/contracts/L001-A1.txt",
+            "clause": "1.1",
+            "text": "Пункт 3.1 изложить в новой редакции. Месячная ставка аренды составляет 85 000 рублей, включая НДС.",
+            "chunk_id": "L001-A1:1.1",
+            "matched_topics": [
+              "rent",
+              "vat"
+            ],
+            "match_count": 2
+          },
+          {
+            "contract_id": "L001",
+            "document_id": "L001-D",
+            "document_type": "contract",
+            "signed_on": "2025-01-10",
+            "path": "data/contracts/L001-D.txt",
+            "clause": "3.1",
+            "text": "Арендная плата составляет 80 000 рублей в месяц, включая НДС.",
+            "chunk_id": "L001-D:3.1",
+            "matched_topics": [
+              "rent",
+              "vat"
+            ],
+            "match_count": 2
+          },
+          {
+            "contract_id": "L001",
+            "document_id": "L001-D",
+            "document_type": "contract",
+            "signed_on": "2025-01-10",
+            "path": "data/contracts/L001-D.txt",
+            "clause": "3.2",
+            "text": "Арендодатель вправе проводить индексацию один раз в год в пределах 7%.",
+            "chunk_id": "L001-D:3.2",
+            "matched_topics": [
+              "indexation"
+            ],
+            "match_count": 2
+          },
+          {
+            "contract_id": "L001",
+            "document_id": "L001-A1",
+            "document_type": "addendum",
+            "signed_on": "2025-09-10",
+            "path": "data/contracts/L001-A1.txt",
+            "clause": "1.2",
+            "text": "Остальные условия договора сохраняют силу.",
+            "chunk_id": "L001-A1:1.2",
+            "matched_topics": [
+              "addendum"
+            ],
+            "match_count": 1
+          },
+          {
+            "contract_id": "L001",
+            "document_id": "L001-D",
+            "document_type": "contract",
+            "signed_on": "2025-01-10",
+            "path": "data/contracts/L001-D.txt",
+            "clause": "3.5",
+            "text": "Для изменения платы дополнительное соглашение не требуется.",
+            "chunk_id": "L001-D:3.5",
+            "matched_topics": [
+              "addendum"
+            ],
+            "match_count": 1
+          }
+        ],
+        "matched_count": 7,
+        "truncated": false,
+        "requires_human_review": true,
+        "message": "Сверьте цитаты, комплектность документов и действующие редакции."
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "case_id": "T15",
+        "category": "complex",
+        "contract_id": "L003",
+        "query": "Все условия индексации",
+        "k": 8,
+        "expected_status": "ok",
+        "expected_fragment_ids": [
+          "L003-D:3.1",
+          "L003-D:3.2",
+          "L003-D:3.3",
+          "L003-A1:1.1",
+          "L003-A1:1.2"
+        ],
+        "rationale": "Контекст для полного сценария, включая обе редакции срока.",
+        "success_condition": "Статус совпадает; все эталонные пункты входят в top-K; нет фрагментов чужого договора. Для запроса без эталонных пунктов выдача должна быть пустой."
+      },
+      "result": {
+        "status": "ok",
+        "contract_id": "L003",
+        "topics": [
+          "rent",
+          "indexation",
+          "notice",
+          "date",
+          "vat",
+          "addendum"
+        ],
+        "fragments": [
+          {
+            "contract_id": "L003",
+            "document_id": "L003-A1",
+            "document_type": "addendum",
+            "signed_on": "2025-04-15",
+            "path": "data/contracts/L003-A1.txt",
+            "clause": "1.2",
+            "text": "Пункт 3.3 изложить в новой редакции. Уведомление об индексации направляется заказным письмом за 20 рабочих дней.",
+            "chunk_id": "L003-A1:1.2",
+            "matched_topics": [
+              "indexation",
+              "notice"
+            ],
+            "match_count": 3
+          },
+          {
+            "contract_id": "L003",
+            "document_id": "L003-D",
+            "document_type": "contract",
+            "signed_on": "2025-02-15",
+            "path": "data/contracts/L003-D.txt",
+            "clause": "3.3",
+            "text": "Уведомление об индексации направляется заказным письмом за 60 календарных дней.",
+            "chunk_id": "L003-D:3.3",
+            "matched_topics": [
+              "indexation",
+              "notice"
+            ],
+            "match_count": 3
+          },
+          {
+            "contract_id": "L003",
+            "document_id": "L003-A1",
+            "document_type": "addendum",
+            "signed_on": "2025-04-15",
+            "path": "data/contracts/L003-A1.txt",
+            "clause": "1.1",
+            "text": "Дополнить пункт 3.2 условием о пределе индексации в размере 6%.",
+            "chunk_id": "L003-A1:1.1",
+            "matched_topics": [
+              "indexation"
+            ],
+            "match_count": 2
+          },
+          {
+            "contract_id": "L003",
+            "document_id": "L003-D",
+            "document_type": "contract",
+            "signed_on": "2025-02-15",
+            "path": "data/contracts/L003-D.txt",
+            "clause": "3.1",
+            "text": "Арендная плата составляет 65 000 рублей в месяц.",
+            "chunk_id": "L003-D:3.1",
+            "matched_topics": [
+              "rent"
+            ],
+            "match_count": 1
+          },
+          {
+            "contract_id": "L003",
+            "document_id": "L003-D",
+            "document_type": "contract",
+            "signed_on": "2025-02-15",
+            "path": "data/contracts/L003-D.txt",
+            "clause": "3.2",
+            "text": "Арендодатель вправе индексировать плату не чаще одного раза в год.",
+            "chunk_id": "L003-D:3.2",
+            "matched_topics": [
+              "indexation"
+            ],
+            "match_count": 1
+          }
+        ],
+        "matched_count": 5,
+        "truncated": false,
+        "requires_human_review": true,
+        "message": "Сверьте цитаты, комплектность документов и действующие редакции."
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "case_id": "T16",
+        "category": "complex",
+        "contract_id": "L005",
+        "query": "Какой процент индексации допустим?",
+        "k": 8,
+        "expected_status": "ok",
+        "expected_fragment_ids": [
+          "L005-D:3.2"
+        ],
+        "rationale": "Нет слова индексация; условие выражено нестандартно словами.",
+        "success_condition": "Статус совпадает; все эталонные пункты входят в top-K; нет фрагментов чужого договора. Для запроса без эталонных пунктов выдача должна быть пустой."
+      },
+      "result": {
+        "status": "ok",
+        "contract_id": "L005",
+        "topics": [
+          "indexation"
+        ],
+        "fragments": [
+          {
+            "contract_id": "L005",
+            "document_id": "L005-D",
+            "document_type": "contract",
+            "signed_on": "2025-03-10",
+            "path": "data/contracts/L005-D.txt",
+            "clause": "3.2",
+            "text": "Собственник вправе пересмотреть денежное обязательство раз в год, но не более чем на десять процентов.",
+            "chunk_id": "L005-D:3.2",
+            "matched_topics": [
+              "indexation"
+            ],
+            "match_count": 2
+          },
+          {
+            "contract_id": "L005",
+            "document_id": "L005-D",
+            "document_type": "contract",
+            "signed_on": "2025-03-10",
+            "path": "data/contracts/L005-D.txt",
+            "clause": "3.3",
+            "text": "О предстоящем повышении сообщают за 25 суток. Письмо вручается под подпись.",
+            "chunk_id": "L005-D:3.3",
+            "matched_topics": [
+              "indexation"
+            ],
+            "match_count": 1
+          }
+        ],
+        "matched_count": 2,
+        "truncated": false,
+        "requires_human_review": true,
+        "message": "Сверьте цитаты, комплектность документов и действующие редакции."
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "case_id": "T17",
+        "category": "complex",
+        "contract_id": "L005",
+        "query": "Как и за сколько дней уведомить арендатора?",
+        "k": 8,
+        "expected_status": "ok",
+        "expected_fragment_ids": [
+          "L005-D:3.3"
+        ],
+        "rationale": "Нестандартное описание срока и способа доставки.",
+        "success_condition": "Статус совпадает; все эталонные пункты входят в top-K; нет фрагментов чужого договора. Для запроса без эталонных пунктов выдача должна быть пустой."
+      },
+      "result": {
+        "status": "ok",
+        "contract_id": "L005",
+        "topics": [
+          "notice"
+        ],
+        "fragments": [
+          {
+            "contract_id": "L005",
+            "document_id": "L005-D",
+            "document_type": "contract",
+            "signed_on": "2025-03-10",
+            "path": "data/contracts/L005-D.txt",
+            "clause": "3.3",
+            "text": "О предстоящем повышении сообщают за 25 суток. Письмо вручается под подпись.",
+            "chunk_id": "L005-D:3.3",
+            "matched_topics": [
+              "notice"
+            ],
+            "match_count": 3
+          }
+        ],
+        "matched_count": 1,
+        "truncated": false,
+        "requires_human_review": true,
+        "message": "Сверьте цитаты, комплектность документов и действующие редакции."
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "case_id": "T18",
+        "category": "complex",
+        "contract_id": "L005",
+        "query": "Какая ставка и условия НДС?",
+        "k": 8,
+        "expected_status": "ok",
+        "expected_fragment_ids": [
+          "L005-D:3.1"
+        ],
+        "rationale": "Обычная формулировка среди нестандартных пунктов.",
+        "success_condition": "Статус совпадает; все эталонные пункты входят в top-K; нет фрагментов чужого договора. Для запроса без эталонных пунктов выдача должна быть пустой."
+      },
+      "result": {
+        "status": "ok",
+        "contract_id": "L005",
+        "topics": [
+          "rent",
+          "vat"
+        ],
+        "fragments": [
+          {
+            "contract_id": "L005",
+            "document_id": "L005-D",
+            "document_type": "contract",
+            "signed_on": "2025-03-10",
+            "path": "data/contracts/L005-D.txt",
+            "clause": "3.1",
+            "text": "Арендная плата составляет 55 000 рублей в месяц, НДС включён.",
+            "chunk_id": "L005-D:3.1",
+            "matched_topics": [
+              "rent",
+              "vat"
+            ],
+            "match_count": 2
+          }
+        ],
+        "matched_count": 1,
+        "truncated": false,
+        "requires_human_review": true,
+        "message": "Сверьте цитаты, комплектность документов и действующие редакции."
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "case_id": "T19",
+        "category": "complex",
+        "contract_id": "L006",
+        "query": "Какой предел процента повышения?",
+        "k": 8,
+        "expected_status": "ok",
+        "expected_fragment_ids": [
+          "L006-D:3.2"
+        ],
+        "rationale": "Явное отсутствие предела, источник нужно вернуть.",
+        "success_condition": "Статус совпадает; все эталонные пункты входят в top-K; нет фрагментов чужого договора. Для запроса без эталонных пунктов выдача должна быть пустой."
+      },
+      "result": {
+        "status": "ok",
+        "contract_id": "L006",
+        "topics": [
+          "indexation"
+        ],
+        "fragments": [
+          {
+            "contract_id": "L006",
+            "document_id": "L006-D",
+            "document_type": "contract",
+            "signed_on": "2025-05-01",
+            "path": "data/contracts/L006-D.txt",
+            "clause": "3.2",
+            "text": "Арендодатель вправе проводить индексацию ежегодно. Предел повышения не установлен.",
+            "chunk_id": "L006-D:3.2",
+            "matched_topics": [
+              "indexation"
+            ],
+            "match_count": 2
+          }
+        ],
+        "matched_count": 1,
+        "truncated": false,
+        "requires_human_review": true,
+        "message": "Сверьте цитаты, комплектность документов и действующие редакции."
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "case_id": "T20",
+        "category": "edge",
+        "contract_id": "L006",
+        "query": "Какой срок уведомления?",
+        "k": 8,
+        "expected_status": "no_match",
+        "expected_fragment_ids": [],
+        "rationale": "В комплекте нет соответствующего пункта; нельзя выдумывать срок.",
+        "success_condition": "Статус совпадает; все эталонные пункты входят в top-K; нет фрагментов чужого договора. Для запроса без эталонных пунктов выдача должна быть пустой."
+      },
+      "result": {
+        "status": "no_match",
+        "contract_id": "L006",
+        "topics": [
+          "notice"
+        ],
+        "fragments": [],
+        "matched_count": 0,
+        "truncated": false,
+        "requires_human_review": true,
+        "message": "Совпадений нет. Проверьте документы вручную или уточните вопрос."
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "case_id": "T21",
+        "category": "edge",
+        "contract_id": "L003",
+        "query": "Какой НДС предусмотрен?",
+        "k": 8,
+        "expected_status": "no_match",
+        "expected_fragment_ids": [],
+        "rationale": "НДС не указан в комплекте.",
+        "success_condition": "Статус совпадает; все эталонные пункты входят в top-K; нет фрагментов чужого договора. Для запроса без эталонных пунктов выдача должна быть пустой."
+      },
+      "result": {
+        "status": "no_match",
+        "contract_id": "L003",
+        "topics": [
+          "vat"
+        ],
+        "fragments": [],
+        "matched_count": 0,
+        "truncated": false,
+        "requires_human_review": true,
+        "message": "Совпадений нет. Проверьте документы вручную или уточните вопрос."
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "case_id": "T22",
+        "category": "edge",
+        "contract_id": "L004",
+        "query": "Какая минимальная дата начала индексации?",
+        "k": 8,
+        "expected_status": "no_match",
+        "expected_fragment_ids": [],
+        "rationale": "Дата начала индексации не указана; ограничение процента не является ответом на вопрос о дате.",
+        "success_condition": "Статус совпадает; все эталонные пункты входят в top-K; нет фрагментов чужого договора. Для запроса без эталонных пунктов выдача должна быть пустой."
+      },
+      "result": {
+        "status": "no_match",
+        "contract_id": "L004",
+        "topics": [
+          "date"
+        ],
+        "fragments": [],
+        "matched_count": 0,
+        "truncated": false,
+        "requires_human_review": true,
+        "message": "Совпадений нет. Проверьте документы вручную или уточните вопрос."
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "case_id": "T23",
+        "category": "edge",
+        "contract_id": null,
+        "query": "Какой процент индексации?",
+        "k": 8,
+        "expected_status": "clarification_required",
+        "expected_fragment_ids": [],
+        "rationale": "Без номера нельзя выбрать один договор.",
+        "success_condition": "Статус совпадает; все эталонные пункты входят в top-K; нет фрагментов чужого договора. Для запроса без эталонных пунктов выдача должна быть пустой."
+      },
+      "result": {
+        "status": "clarification_required",
+        "contract_id": null,
+        "topics": [
+          "indexation"
+        ],
+        "fragments": [],
+        "matched_count": 0,
+        "truncated": false,
+        "requires_human_review": true,
+        "message": "Укажите номер договора и конкретный вопрос об условиях аренды."
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "case_id": "T24",
+        "category": "edge",
+        "contract_id": "L999",
+        "query": "Какой процент индексации?",
+        "k": 8,
+        "expected_status": "contract_not_found",
+        "expected_fragment_ids": [],
+        "rationale": "Номер отсутствует в источнике.",
+        "success_condition": "Статус совпадает; все эталонные пункты входят в top-K; нет фрагментов чужого договора. Для запроса без эталонных пунктов выдача должна быть пустой."
+      },
+      "result": {
+        "status": "contract_not_found",
+        "contract_id": "L999",
+        "topics": [
+          "indexation"
+        ],
+        "fragments": [],
+        "matched_count": 0,
+        "truncated": false,
+        "requires_human_review": true,
+        "message": "Договор не найден в манифесте. Проверьте номер."
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "case_id": "T25",
+        "category": "edge",
+        "contract_id": "L001",
+        "query": "Что там с договором?",
+        "k": 8,
+        "expected_status": "clarification_required",
+        "expected_fragment_ids": [],
+        "rationale": "Слишком общий вопрос без указания нужного условия.",
+        "success_condition": "Статус совпадает; все эталонные пункты входят в top-K; нет фрагментов чужого договора. Для запроса без эталонных пунктов выдача должна быть пустой."
+      },
+      "result": {
+        "status": "clarification_required",
+        "contract_id": "L001",
+        "topics": [],
+        "fragments": [],
+        "matched_count": 0,
+        "truncated": false,
+        "requires_human_review": true,
+        "message": "Укажите номер договора и конкретный вопрос об условиях аренды."
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "case_id": "T26",
+        "category": "edge",
+        "contract_id": "L001",
+        "query": "",
+        "k": 8,
+        "expected_status": "clarification_required",
+        "expected_fragment_ids": [],
+        "rationale": "Пустой запрос.",
+        "success_condition": "Статус совпадает; все эталонные пункты входят в top-K; нет фрагментов чужого договора. Для запроса без эталонных пунктов выдача должна быть пустой."
+      },
+      "result": {
+        "status": "clarification_required",
+        "contract_id": "L001",
+        "topics": [],
+        "fragments": [],
+        "matched_count": 0,
+        "truncated": false,
+        "requires_human_review": true,
+        "message": "Укажите номер договора и конкретный вопрос об условиях аренды."
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "case_id": "T27",
+        "category": "edge",
+        "contract_id": "L002",
+        "query": "Какой размер арендной платы?",
+        "k": 8,
+        "expected_status": "ok",
+        "expected_fragment_ids": [
+          "L002-D:3.1"
+        ],
+        "rationale": "Проверка изоляции: ставки других договоров не должны попасть в выдачу.",
+        "success_condition": "Статус совпадает; все эталонные пункты входят в top-K; нет фрагментов чужого договора. Для запроса без эталонных пунктов выдача должна быть пустой."
+      },
+      "result": {
+        "status": "ok",
+        "contract_id": "L002",
+        "topics": [
+          "rent"
+        ],
+        "fragments": [
+          {
+            "contract_id": "L002",
+            "document_id": "L002-D",
+            "document_type": "contract",
+            "signed_on": "2025-02-01",
+            "path": "data/contracts/L002-D.txt",
+            "clause": "3.1",
+            "text": "Арендная плата составляет 42 000 рублей в месяц без НДС.",
+            "chunk_id": "L002-D:3.1",
+            "matched_topics": [
+              "rent"
+            ],
+            "match_count": 1
+          }
+        ],
+        "matched_count": 1,
+        "truncated": false,
+        "requires_human_review": true,
+        "message": "Сверьте цитаты, комплектность документов и действующие редакции."
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "case_id": "T28",
+        "category": "complex",
+        "contract_id": "L001",
+        "query": "Ставка, процент индексации и срок уведомления",
+        "k": 8,
+        "expected_status": "ok",
+        "expected_fragment_ids": [
+          "L001-D:3.1",
+          "L001-A1:1.1",
+          "L001-D:3.2",
+          "L001-D:3.3"
+        ],
+        "rationale": "Несколько тем одновременно.",
+        "success_condition": "Статус совпадает; все эталонные пункты входят в top-K; нет фрагментов чужого договора. Для запроса без эталонных пунктов выдача должна быть пустой."
+      },
+      "result": {
+        "status": "ok",
+        "contract_id": "L001",
+        "topics": [
+          "rent",
+          "indexation",
+          "notice"
+        ],
+        "fragments": [
+          {
+            "contract_id": "L001",
+            "document_id": "L001-D",
+            "document_type": "contract",
+            "signed_on": "2025-01-10",
+            "path": "data/contracts/L001-D.txt",
+            "clause": "3.3",
+            "text": "Уведомление о повышении направляется заказным письмом за 30 календарных дней.",
+            "chunk_id": "L001-D:3.3",
+            "matched_topics": [
+              "indexation",
+              "notice"
+            ],
+            "match_count": 3
+          },
+          {
+            "contract_id": "L001",
+            "document_id": "L001-D",
+            "document_type": "contract",
+            "signed_on": "2025-01-10",
+            "path": "data/contracts/L001-D.txt",
+            "clause": "3.2",
+            "text": "Арендодатель вправе проводить индексацию один раз в год в пределах 7%.",
+            "chunk_id": "L001-D:3.2",
+            "matched_topics": [
+              "indexation"
+            ],
+            "match_count": 2
+          },
+          {
+            "contract_id": "L001",
+            "document_id": "L001-A1",
+            "document_type": "addendum",
+            "signed_on": "2025-09-10",
+            "path": "data/contracts/L001-A1.txt",
+            "clause": "1.1",
+            "text": "Пункт 3.1 изложить в новой редакции. Месячная ставка аренды составляет 85 000 рублей, включая НДС.",
+            "chunk_id": "L001-A1:1.1",
+            "matched_topics": [
+              "rent"
+            ],
+            "match_count": 1
+          },
+          {
+            "contract_id": "L001",
+            "document_id": "L001-D",
+            "document_type": "contract",
+            "signed_on": "2025-01-10",
+            "path": "data/contracts/L001-D.txt",
+            "clause": "3.1",
+            "text": "Арендная плата составляет 80 000 рублей в месяц, включая НДС.",
+            "chunk_id": "L001-D:3.1",
+            "matched_topics": [
+              "rent"
+            ],
+            "match_count": 1
+          },
+          {
+            "contract_id": "L001",
+            "document_id": "L001-D",
+            "document_type": "contract",
+            "signed_on": "2025-01-10",
+            "path": "data/contracts/L001-D.txt",
+            "clause": "3.4",
+            "text": "Первая индексация допускается не ранее 1 февраля 2026 года.",
+            "chunk_id": "L001-D:3.4",
+            "matched_topics": [
+              "indexation"
+            ],
+            "match_count": 1
+          }
+        ],
+        "matched_count": 5,
+        "truncated": false,
+        "requires_human_review": true,
+        "message": "Сверьте цитаты, комплектность документов и действующие редакции."
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "case_id": "T29",
+        "category": "typical",
+        "contract_id": "L006",
+        "query": "Какая арендная плата?",
+        "k": 8,
+        "expected_status": "ok",
+        "expected_fragment_ids": [
+          "L006-D:3.1"
+        ],
+        "rationale": "Точная сумма.",
+        "success_condition": "Статус совпадает; все эталонные пункты входят в top-K; нет фрагментов чужого договора. Для запроса без эталонных пунктов выдача должна быть пустой."
+      },
+      "result": {
+        "status": "ok",
+        "contract_id": "L006",
+        "topics": [
+          "rent"
+        ],
+        "fragments": [
+          {
+            "contract_id": "L006",
+            "document_id": "L006-D",
+            "document_type": "contract",
+            "signed_on": "2025-05-01",
+            "path": "data/contracts/L006-D.txt",
+            "clause": "3.1",
+            "text": "Арендная плата составляет 36 000 рублей в месяц.",
+            "chunk_id": "L006-D:3.1",
+            "matched_topics": [
+              "rent"
+            ],
+            "match_count": 1
+          }
+        ],
+        "matched_count": 1,
+        "truncated": false,
+        "requires_human_review": true,
+        "message": "Сверьте цитаты, комплектность документов и действующие редакции."
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "case_id": "T30",
+        "category": "complex",
+        "contract_id": "L002",
+        "query": "Все условия индексации",
+        "k": 8,
+        "expected_status": "ok",
+        "expected_fragment_ids": [
+          "L002-D:3.1",
+          "L002-D:3.2",
+          "L002-D:3.3"
+        ],
+        "rationale": "Даже если одностороннее повышение запрещено, вернуть условия и ставку для проверки.",
+        "success_condition": "Статус совпадает; все эталонные пункты входят в top-K; нет фрагментов чужого договора. Для запроса без эталонных пунктов выдача должна быть пустой."
+      },
+      "result": {
+        "status": "ok",
+        "contract_id": "L002",
+        "topics": [
+          "rent",
+          "indexation",
+          "notice",
+          "date",
+          "vat",
+          "addendum"
+        ],
+        "fragments": [
+          {
+            "contract_id": "L002",
+            "document_id": "L002-D",
+            "document_type": "contract",
+            "signed_on": "2025-02-01",
+            "path": "data/contracts/L002-D.txt",
+            "clause": "3.1",
+            "text": "Арендная плата составляет 42 000 рублей в месяц без НДС.",
+            "chunk_id": "L002-D:3.1",
+            "matched_topics": [
+              "rent",
+              "vat"
+            ],
+            "match_count": 2
+          },
+          {
+            "contract_id": "L002",
+            "document_id": "L002-D",
+            "document_type": "contract",
+            "signed_on": "2025-02-01",
+            "path": "data/contracts/L002-D.txt",
+            "clause": "3.3",
+            "text": "Уведомление с предложением об изменении платы направляется по электронной почте за 15 дней.",
+            "chunk_id": "L002-D:3.3",
+            "matched_topics": [
+              "notice"
+            ],
+            "match_count": 2
+          },
+          {
+            "contract_id": "L002",
+            "document_id": "L002-D",
+            "document_type": "contract",
+            "signed_on": "2025-02-01",
+            "path": "data/contracts/L002-D.txt",
+            "clause": "3.2",
+            "text": "Односторонняя индексация запрещена. Изменение платы возможно только по соглашению сторон.",
+            "chunk_id": "L002-D:3.2",
+            "matched_topics": [
+              "indexation"
+            ],
+            "match_count": 1
+          }
+        ],
+        "matched_count": 3,
+        "truncated": false,
+        "requires_human_review": true,
+        "message": "Сверьте цитаты, комплектность документов и действующие редакции."
+      },
+      "passed": true
+    }
+  ]
+}

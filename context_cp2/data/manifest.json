@@ -1,0 +1,72 @@
+[
+  {
+    "contract_id": "L001",
+    "document_id": "L001-D",
+    "document_type": "contract",
+    "signed_on": "2025-01-10",
+    "path": "data/contracts/L001-D.txt"
+  },
+  {
+    "contract_id": "L001",
+    "document_id": "L001-A1",
+    "document_type": "addendum",
+    "signed_on": "2025-09-10",
+    "path": "data/contracts/L001-A1.txt"
+  },
+  {
+    "contract_id": "L002",
+    "document_id": "L002-D",
+    "document_type": "contract",
+    "signed_on": "2025-02-01",
+    "path": "data/contracts/L002-D.txt"
+  },
+  {
+    "contract_id": "L003",
+    "document_id": "L003-D",
+    "document_type": "contract",
+    "signed_on": "2025-02-15",
+    "path": "data/contracts/L003-D.txt"
+  },
+  {
+    "contract_id": "L003",
+    "document_id": "L003-A1",
+    "document_type": "addendum",
+    "signed_on": "2025-04-15",
+    "path": "data/contracts/L003-A1.txt"
+  },
+  {
+    "contract_id": "L004",
+    "document_id": "L004-D",
+    "document_type": "contract",
+    "signed_on": "2025-03-01",
+    "path": "data/contracts/L004-D.txt"
+  },
+  {
+    "contract_id": "L004",
+    "document_id": "L004-A1",
+    "document_type": "addendum",
+    "signed_on": "2025-06-01",
+    "path": "data/contracts/L004-A1.txt"
+  },
+  {
+    "contract_id": "L004",
+    "document_id": "L004-A2",
+    "document_type": "addendum",
+    "signed_on": "2025-06-01",
+    "path": "data/contracts/L004-A2.txt"
+  },
+  {
+    "contract_id": "L005",
+    "document_id": "L005-D",
+    "document_type": "contract",
+    "signed_on": "2025-03-10",
+    "path": "data/contracts/L005-D.txt"
+  },
+  {
+    "contract_id": "L006",
+    "document_id": "L006-D",
+    "document_type": "contract",
+    "signed_on": "2025-05-01",
+    "path": "data/contracts/L006-D.txt"
+  }
+]

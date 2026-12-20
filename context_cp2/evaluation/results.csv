@@ -1,10 +1,10 @@
-﻿case_id,category,contract_id,query,k,expected_status,actual_status,expected_fragment_ids,actual_fragment_ids,missing_ids,extra_ids,recall_at_k,precision_at_k,scope_ok,passed
+case_id,category,contract_id,query,k,expected_status,actual_status,expected_fragment_ids,actual_fragment_ids,missing_ids,extra_ids,recall_at_k,precision_at_k,scope_ok,passed
 T01,typical,L001,Какая текущая ставка аренды?,8,ok,ok,L001-D:3.1; L001-A1:1.1,L001-A1:1.1; L001-D:3.1,,,1.0,1.0,True,True
-T02,typical,L001,Какой максимальный процент индексации?,8,ok,ok,L001-D:3.2,L001-D:3.2; L001-D:3.3; L001-D:3.5,,L001-D:3.3; L001-D:3.5,1.0,0.3333333333333333,True,True
+T02,typical,L001,Какой максимальный процент индексации?,8,ok,ok,L001-D:3.2,L001-D:3.2; L001-D:3.3; L001-D:3.4,,L001-D:3.3; L001-D:3.4,1.0,0.3333333333333333,True,True
 T03,typical,L001,За сколько дней отправить уведомление?,8,ok,ok,L001-D:3.3,L001-D:3.3,,,1.0,1.0,True,True
-T04,typical,L001,Когда можно впервые индексировать?,8,ok,ok,L001-D:3.4,L001-D:3.4; L001-D:3.2; L001-D:3.3; L001-D:3.5,,L001-D:3.2; L001-D:3.3; L001-D:3.5,1.0,0.25,True,True
+T04,typical,L001,Когда можно впервые индексировать?,8,ok,ok,L001-D:3.4,L001-D:3.4,,,1.0,1.0,True,True
 T05,typical,L001,Облагается ли ставка НДС?,8,ok,ok,L001-D:3.1; L001-A1:1.1,L001-A1:1.1; L001-D:3.1,,,1.0,1.0,True,True
-T06,typical,L001,Нужно ли дополнительное соглашение?,8,ok,ok,L001-D:3.5,L001-D:3.5,,,1.0,1.0,True,True
+T06,typical,L001,Нужно ли дополнительное соглашение?,8,ok,ok,L001-D:3.5,L001-A1:1.2; L001-D:3.5,,L001-A1:1.2,1.0,0.5,True,True
 T07,typical,L002,Разрешена ли односторонняя индексация?,8,ok,ok,L002-D:3.2,L002-D:3.2,,,1.0,1.0,True,True
 T08,typical,L002,Каким способом направить уведомление?,8,ok,ok,L002-D:3.3,L002-D:3.3,,,1.0,1.0,True,True
 T09,typical,L002,Размер арендной платы и НДС?,8,ok,ok,L002-D:3.1,L002-D:3.1,,,1.0,1.0,True,True
@@ -12,20 +12,20 @@ T10,typical,L003,Как часто разрешено индексировать
 T11,complex,L003,Какой предел индексации и разрешена ли она?,8,ok,ok,L003-D:3.2; L003-A1:1.1,L003-A1:1.1; L003-A1:1.2; L003-D:3.2; L003-D:3.3,,L003-A1:1.2; L003-D:3.3,1.0,0.5,True,True
 T12,complex,L003,Каков срок уведомления об индексации?,8,ok,ok,L003-D:3.3; L003-A1:1.2,L003-A1:1.2; L003-D:3.3; L003-A1:1.1; L003-D:3.2,,L003-A1:1.1; L003-D:3.2,1.0,0.5,True,True
 T13,complex,L004,Какой максимальный процент индексации?,8,ok,ok,L004-D:3.2; L004-A1:1.1; L004-A2:1.1,L004-A1:1.1; L004-A2:1.1; L004-D:3.2,,,1.0,1.0,True,True
-T14,complex,L001,Подготовь уведомление об индексации,8,ok,ok,L001-D:3.1; L001-D:3.2; L001-D:3.3; L001-D:3.4; L001-D:3.5; L001-A1:1.1; L001-A1:1.2,L001-D:3.3; L001-A1:1.1; L001-D:3.1; L001-D:3.5; L001-D:3.4; L001-D:3.2,L001-A1:1.2,,0.8571428571428571,1.0,True,False
+T14,complex,L001,Подготовь уведомление об индексации,8,ok,ok,L001-D:3.1; L001-D:3.2; L001-D:3.3; L001-D:3.4; L001-D:3.5; L001-A1:1.1; L001-A1:1.2,L001-D:3.3; L001-D:3.4; L001-A1:1.1; L001-D:3.1; L001-D:3.2; L001-A1:1.2; L001-D:3.5,,,1.0,1.0,True,True
 T15,complex,L003,Все условия индексации,8,ok,ok,L003-D:3.1; L003-D:3.2; L003-D:3.3; L003-A1:1.1; L003-A1:1.2,L003-A1:1.2; L003-D:3.3; L003-A1:1.1; L003-D:3.1; L003-D:3.2,,,1.0,1.0,True,True
-T16,complex,L005,Какой процент индексации допустим?,8,ok,ok,L005-D:3.2,L005-D:3.3,L005-D:3.2,L005-D:3.3,0.0,0.0,True,False
-T17,complex,L005,Как и за сколько дней уведомить арендатора?,8,ok,no_match,L005-D:3.3,,L005-D:3.3,,0.0,0.0,True,False
+T16,complex,L005,Какой процент индексации допустим?,8,ok,ok,L005-D:3.2,L005-D:3.2; L005-D:3.3,,L005-D:3.3,1.0,0.5,True,True
+T17,complex,L005,Как и за сколько дней уведомить арендатора?,8,ok,ok,L005-D:3.3,L005-D:3.3,,,1.0,1.0,True,True
 T18,complex,L005,Какая ставка и условия НДС?,8,ok,ok,L005-D:3.1,L005-D:3.1,,,1.0,1.0,True,True
 T19,complex,L006,Какой предел процента повышения?,8,ok,ok,L006-D:3.2,L006-D:3.2,,,1.0,1.0,True,True
 T20,edge,L006,Какой срок уведомления?,8,no_match,no_match,,,,,,,True,True
 T21,edge,L003,Какой НДС предусмотрен?,8,no_match,no_match,,,,,,,True,True
-T22,edge,L004,Какая минимальная дата начала индексации?,8,no_match,ok,,L004-A1:1.1; L004-A2:1.1; L004-D:3.2,,L004-A1:1.1; L004-A2:1.1; L004-D:3.2,,,True,False
+T22,edge,L004,Какая минимальная дата начала индексации?,8,no_match,no_match,,,,,,,True,True
 T23,edge,,Какой процент индексации?,8,clarification_required,clarification_required,,,,,,,True,True
 T24,edge,L999,Какой процент индексации?,8,contract_not_found,contract_not_found,,,,,,,True,True
 T25,edge,L001,Что там с договором?,8,clarification_required,clarification_required,,,,,,,True,True
 T26,edge,L001,,8,clarification_required,clarification_required,,,,,,,True,True
 T27,edge,L002,Какой размер арендной платы?,8,ok,ok,L002-D:3.1,L002-D:3.1,,,1.0,1.0,True,True
-T28,complex,L001,"Ставка, процент индексации и срок уведомления",8,ok,ok,L001-D:3.1; L001-A1:1.1; L001-D:3.2; L001-D:3.3,L001-D:3.3; L001-A1:1.1; L001-D:3.1; L001-D:3.2; L001-D:3.5,,L001-D:3.5,1.0,0.8,True,True
+T28,complex,L001,"Ставка, процент индексации и срок уведомления",8,ok,ok,L001-D:3.1; L001-A1:1.1; L001-D:3.2; L001-D:3.3,L001-D:3.3; L001-D:3.2; L001-A1:1.1; L001-D:3.1; L001-D:3.4,,L001-D:3.4,1.0,0.8,True,True
 T29,typical,L006,Какая арендная плата?,8,ok,ok,L006-D:3.1,L006-D:3.1,,,1.0,1.0,True,True
-T30,complex,L002,Все условия индексации,8,ok,ok,L002-D:3.1; L002-D:3.2; L002-D:3.3,L002-D:3.2; L002-D:3.1; L002-D:3.3,,,1.0,1.0,True,True
+T30,complex,L002,Все условия индексации,8,ok,ok,L002-D:3.1; L002-D:3.2; L002-D:3.3,L002-D:3.1; L002-D:3.3; L002-D:3.2,,,1.0,1.0,True,True
