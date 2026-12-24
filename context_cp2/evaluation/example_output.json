@@ -1,0 +1,41 @@
+{
+  "status": "ok",
+  "contract_id": "L003",
+  "topics": [
+    "notice"
+  ],
+  "fragments": [
+    {
+      "contract_id": "L003",
+      "document_id": "L003-A1",
+      "document_type": "addendum",
+      "signed_on": "2025-04-15",
+      "path": "data/contracts/L003-A1.txt",
+      "clause": "1.2",
+      "text": "Пункт 3.3 изложить в новой редакции. Уведомление об индексации направляется заказным письмом за 20 рабочих дней.",
+      "chunk_id": "L003-A1:1.2",
+      "matched_topics": [
+        "notice"
+      ],
+      "match_count": 2
+    },
+    {
+      "contract_id": "L003",
+      "document_id": "L003-D",
+      "document_type": "contract",
+      "signed_on": "2025-02-15",
+      "path": "data/contracts/L003-D.txt",
+      "clause": "3.3",
+      "text": "Уведомление об индексации направляется заказным письмом за 60 календарных дней.",
+      "chunk_id": "L003-D:3.3",
+      "matched_topics": [
+        "notice"
+      ],
+      "match_count": 2
+    }
+  ],
+  "matched_count": 2,
+  "truncated": false,
+  "requires_human_review": true,
+  "message": "Сверьте цитаты, комплектность документов и действующие редакции."
+}
