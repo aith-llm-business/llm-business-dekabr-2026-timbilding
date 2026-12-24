@@ -30,6 +30,8 @@ def chart(rates, capacity, variable, points):
         svg.append(f'<path d="M{x} {y} L{end_x} {end_y}" stroke="{color}" stroke-width="2"/>')
 
     label(16, 22, "USD / месяц")
+    if not points:
+        label(290, 22, "В пределах мощности пересечений нет")
     for i in range(6):
         y = 380 - 64 * i
         line(80, y, 900, y, "#dee5ef")
@@ -77,19 +79,19 @@ def report(rows):
                 delays[model] = qs[94]
         missing = sum(r["usd"] is None for r in group)
         total = sum(r["usd"] or 0 for r in group)
-        price = f"пропусков {missing}" if missing else f"{total:.8f}"
+        price = f"пропусков {missing}" if missing else f"{total:.9f}"
         units = "—|—"
         if solved and not missing:
             rates[model] = total / solved
             units = f"{rates[model]:.8f}|{20*rates[model]:.6f}"
         costs.append(f"|{model}|{len(group)}|{solved}|{len(group)-solved}|{price}|{units}|")
     lines.extend(costs)
-    qwen = [r for r in rows if r["model"] == MODELS[0]]
-    if len(rates) < 2 or any(metrics(r)[3] is None for r in qwen):
+    local_rows = [r for r in rows if r["model"] == MODELS[0]]
+    if len(rates) < 2 or any(metrics(r)[3] is None for r in local_rows):
         lines.append("\nНедостаточно данных об оплате, токенах или решённых задачах.")
         return lines, None
-    seconds = sum(r["calls"] * 0.25 + metrics(r)[1]/1000 + metrics(r)[2]/50 for r in qwen)
-    per_task = seconds / sum(r["solved"] for r in qwen)
+    seconds = sum(r["calls"] * 0.25 + metrics(r)[1]/1000 + metrics(r)[2]/50 for r in local_rows)
+    per_task = seconds / sum(r["solved"] for r in local_rows)
     capacity = floor(HOURS * 3600 / (2 * per_task))
     variable = 0.45 * 0.15 * per_task / 3600
     lines.append(f"\nСервер требует {per_task:.4f} с на решение. Предел {capacity} задач/мес. "
@@ -98,8 +100,9 @@ def report(rows):
     points = []
     for model, rate in rates.items():
         point = FIXED / (rate-variable) if rate > variable else float("inf")
-        interval = f"от {floor(point)+1} до {capacity} задач/мес." if point < capacity else "ни при какой доступной нагрузке"
-        lines.append(f"\nСервер дешевле {model} {interval}.")
+        interval = (f"Сервер дешевле {model} от {floor(point)+1} до {capacity} задач/мес."
+                    if point < capacity else f"{model} дешевле сервера во всём диапазоне до {capacity} задач/мес.")
+        lines.append(f"\n{interval}")
         if point <= capacity:
             points.append(point)
     best = min(rates, key=lambda m: (rates[m], delays[m]))
