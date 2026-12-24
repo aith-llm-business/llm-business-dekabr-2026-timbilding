@@ -35,6 +35,8 @@
 
 ## Работа с репозиторием
 
+- Чекпоинт 3 находится в `economics/`. Проверка без сети — `python -X utf8 -m unittest economics.test_pipeline`. Пересчёт по журналу — `python -X utf8 -m economics.report`.
+
 - В `context_cp2/` находятся поиск (`retrieval.py`), синтетические документы (`data/`), замер (`evaluate.py`), эталоны и результаты (`evaluation/`), тесты (`tests/`). Проверяй из корня командами `python -X utf8 -m context_cp2.evaluate` и `python -X utf8 -m unittest discover -s context_cp2/tests -v`.
 - Инструкции по локальному запуску поддерживай в [README.md](README.md).
 - Храни ключи и токены в локальном `.env`. В `.env.example` указывай имена переменных и безопасные значения для примера. Добавь `.env`, виртуальное окружение, кэши, рабочие базы и конфиденциальные файлы в `.gitignore` при появлении соответствующих компонентов.

@@ -63,6 +63,19 @@
 
 ## Локальный запуск
 
+### [Чекпоинт 3. Экономика пайплайна](economics/README.md)
+
+Python 3.10+, стандартная библиотека. Укажите OPENROUTER_API_KEY в локальном .env. Из корня выполните:
+
+```bash
+python -X utf8 -m economics.run
+python -X utf8 -m economics.report
+```
+
+Первая команда выполняет платный прогон и продолжает прерванный по economics/runs.jsonl. Вторая пересчитывает results.md и cost.svg из полного журнала локально. Проверка без API — `python -X utf8 -m unittest economics.test_pipeline`.
+
+### Чекпоинт 2
+
 Для чекпоинта 2 нужен Python 3.10+ со стандартной библиотекой. Выполните из корня проекта:
 
 ```bash
