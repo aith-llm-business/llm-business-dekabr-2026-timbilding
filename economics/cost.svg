@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480">
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="sans-serif" font-size="14" fill="#172642">
+<text x="16" y="22">USD / месяц</text>
+<text x="290" y="22">В пределах мощности пересечений нет</text>
+<path d="M80 380 L900 380" stroke="#dee5ef" stroke-width="2"/>
+<text x="8" y="385">0.00</text>
+<text x="80" y="403">0</text>
+<path d="M80 316 L900 316" stroke="#dee5ef" stroke-width="2"/>
+<text x="8" y="321">28.27</text>
+<text x="244" y="403">2865</text>
+<path d="M80 252 L900 252" stroke="#dee5ef" stroke-width="2"/>
+<text x="8" y="257">56.54</text>
+<text x="408" y="403">5729</text>
+<path d="M80 188 L900 188" stroke="#dee5ef" stroke-width="2"/>
+<text x="8" y="193">84.81</text>
+<text x="572" y="403">8594</text>
+<path d="M80 124 L900 124" stroke="#dee5ef" stroke-width="2"/>
+<text x="8" y="129">113.09</text>
+<text x="736" y="403">11458</text>
+<path d="M80 60 L900 60" stroke="#dee5ef" stroke-width="2"/>
+<text x="8" y="65">141.36</text>
+<text x="900" y="403">14323</text>
+<text x="350" y="432">Решённых задач в месяц</text>
+<path d="M80 380.0 L900 367.20788459902883" stroke="#076cce" stroke-width="2"/>
+<path d="M110 460 L142 460" stroke="#076cce" stroke-width="2"/>
+<text x="150" y="465">openai/gpt-oss-20b</text>
+<path d="M80 380.0 L900 379.2884573719486" stroke="#c74800" stroke-width="2"/>
+<path d="M380 460 L412 460" stroke="#c74800" stroke-width="2"/>
+<text x="420" y="465">amazon/nova-micro-v1</text>
+<path d="M80 73.4465993226595 L900 60.0" stroke="#007750" stroke-width="2"/>
+<path d="M650 460 L682 460" stroke="#007750" stroke-width="2"/>
+<text x="690" y="465">Сервер</text>
+<path d="M81.14501151993298 50 L81.14501151993298 380" stroke="#78849a" stroke-width="2"/>
+<text x="81.14501151993298" y="42">Пилот 20</text>
+<path d="M900.0 50 L900.0 380" stroke="#78849a" stroke-width="2"/>
+<text x="790" y="42">Предел 14323</text>
+</g></svg>

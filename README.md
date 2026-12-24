@@ -65,14 +65,14 @@
 
 ### [Чекпоинт 3. Экономика пайплайна](economics/README.md)
 
-Python 3.10+, стандартная библиотека. Укажите OPENROUTER_API_KEY в локальном .env. Из корня выполните:
+Python 3.10+, стандартная библиотека. Укажите OPENAI_API_KEY для Disputa в локальном .env. Из корня выполните:
 
 ```bash
 python -X utf8 -m economics.run
 python -X utf8 -m economics.report
 ```
 
-Первая команда выполняет платный прогон и продолжает прерванный по economics/runs.jsonl. Вторая пересчитывает results.md и cost.svg из полного журнала локально. Проверка без API — `python -X utf8 -m unittest economics.test_pipeline`.
+Первая команда расходует учебную квоту и продолжает прерванный по economics/runs.jsonl. Вторая пересчитывает results.md и cost.svg из полного журнала локально. Проверка без API — `python -X utf8 -m unittest economics.test_pipeline`.
 
 ### Чекпоинт 2
 
@@ -85,5 +85,3 @@ python -X utf8 -m unittest discover -s context_cp2/tests -v
 ```
 
 Планируемый стек: Python, SQLite, готовая LLM через API (предварительно GigaChat), генерация DOCX. Окончательный выбор модели, интерфейса и версий зависимостей согласуется командой.
-
-Если команда выберет OpenRouter, при первой настройке после появления файла `.env.example` скопируйте его в `.env` командой `cp .env.example .env` (в PowerShell — `Copy-Item .env.example .env`) и укажите ключ в переменной `OPENROUTER_API_KEY` в локальном `.env`. Не публикуйте ключ в репозитории.
